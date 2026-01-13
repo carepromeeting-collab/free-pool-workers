@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Available Workers List</title>
+
+<style>
+body { font-family: Arial; padding: 20px; background:#f5f5f5; }
+.card { background:white; border-radius:10px; padding:15px; margin:10px 0; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+.tag { background:#eee; padding:2px 6px; border-radius:6px; }
+h2 { margin-bottom: 10px; }
+</style>
+</head>
+
+<body>
+
+<h2>Available Workers</h2>
+<div id="list">Loading...</div>
+
+<script>
+const API_URL = "PASTE_YOUR_SCRIPT_WEB_APP_URL_HERE";
+
+fetch(API_URL)
+  .then(r => r.json())
+  .then(data => {
+    const div = document.getElementById("list");
+    div.innerHTML = "";
+
+    if (!data.length) {
+      div.innerHTML = "No available workers right now.";
+      return;
+    }
+
+    data.forEach(w => {
+      div.innerHTML += `
+        <div class="card">
+          <strong>${w.name}</strong> <span class="tag">${w.nationality}</span><br>
+          IQAMA: ${w.iqama || "-"}<br>
+          Gender: ${w.gender || "-"}<br>
+          Salary: ${w.salary || "-"}<br>
+          Operation Plan: ${w.operation_plan || "-"}<br>
+          Last Client: ${w.last_client || "-"}<br>
+          Experience: ${w.experience || "-"}<br>
+          Note: ${w.note || "-"}<br>
+          ${w.cv ? `<a href="${w.cv}" target="_blank">Download CV</a>` : "No CV available"}
+        </div>
+      `;
+    });
+  })
+  .catch(() => {
+    document.getElementById("list").innerHTML = "Error loading data";
+  });
+</script>
+
+</body>
+</html>
